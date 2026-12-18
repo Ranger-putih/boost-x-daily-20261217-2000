@@ -23,3 +23,14 @@ Run locally:
     mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
 MIT licensed; see `LICENSE`.
+
+## Notes on this entry
+
+The four quotes went out on the morning of 18 December 2026, twenty
+minutes apart, each written as a question so readers can pick a side.
+Nimvo asks whether a phone makes a good Mac remote, ZenMode whether an
+AI tool should draft a first LinkedIn message, the token radar winner
+whether such a tool should chase launches or warn against them, and
+Swipefast whether shipping speed beats a hand-built storefront. The
+posts and the likes on the answered make.fun posts stay up until the
+results are out, as the bounty rules ask.

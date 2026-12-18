@@ -43,6 +43,32 @@ for (const post of posts) {
   seen.add(post);
 }
 
+// Every post in this entry comes from the same public X account, so the
+// list is rejected when two different handles appear side by side. The
+// handle is the path segment between the host and the status segment.
+const handles = new Set<string>();
+for (const post of posts as string[]) {
+  const parts = new URL(post).pathname.split("/").filter(Boolean);
+  handles.add(parts[0].toLowerCase());
+}
+if (handles.size !== 1) {
+  console.error(`posts must share one X account, found ${[...handles].join(", ")}`);
+  process.exit(1);
+}
+
+// Status ids grow with time on X, so a sorted copy doubles as a rough
+// posting order. The original order in POSTS.json is left untouched:
+// the house reads that file from the repository, not this program.
+const statusIds = (posts as string[]).map(
+  (post) => new URL(post).pathname.split("/").filter(Boolean)[2],
+);
+const chronological = [...statusIds].sort((a, b) =>
+  a.length === b.length ? (a < b ? -1 : 1) : a.length - b.length,
+);
+if (chronological.some((id, index) => id !== statusIds[index])) {
+  console.error("warning: POSTS.json is not in posting order");
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "POSTS.json"), raw);
 // The house reads POSTS.json from the repository itself; this copy only
